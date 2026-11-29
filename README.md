@@ -6,20 +6,20 @@ This project explores historical world population data to identify population gr
 
 The project also focuses on the East Asia & Pacific region, examining historical population trends and developing forecasts for future population levels.
 
-The analysis uses population data covering the period from 1960 to 2020. Python-based data analysis, visualization, statistical techniques, and time-series forecasting methods are used to investigate population changes and identify meaningful patterns.
+The analysis uses population data covering 1960–2020. Python-based data analysis, visualization, statistical techniques, and time-series forecasting methods are used to investigate population changes and identify meaningful patterns.
 
 ## 2. Project Objectives
 
-The main objectives of this project are:
+The main objectives are:
 
 1. Identify countries with the highest population growth.
-2. Analyze population growth patterns across different geographical regions.
+2. Analyze population growth patterns across geographical regions.
 3. Examine how income groups relate to population growth.
-4. Investigate historical population trends in the East Asia & Pacific region.
-5. Develop population forecasts for the East Asia & Pacific region for 2025, 2030, and 2035.
+4. Investigate historical population trends in East Asia & Pacific.
+5. Develop population forecasts for East Asia & Pacific for 2025, 2030, and 2035.
 6. Identify five countries with the lowest recent population growth and investigate their individual population forecasts.
 7. Evaluate forecasting performance using appropriate evaluation metrics.
-8. Communicate the findings and provide recommendations based on the analysis.
+8. Communicate findings and provide recommendations based on the analysis.
 
 ## 3. Dataset Description
 
@@ -29,42 +29,32 @@ This project uses two datasets:
 
 **File:** `world_pop_data.csv`
 
-Contains country-level population observations covering the period from 1960 to 2020.
+Contains country-level population observations from 1960 to 2020.
 
-The original dataset contains:
-- 266 records.
-- 64 columns.
-- Country identifiers and annual population observations.
+- Original dimensions: 266 records and 64 columns.
+- Includes country identifiers and annual population observations.
 
 ### 3.2 Country Metadata Dataset
 
 **File:** `metadata_country.csv`
 
-Contains additional country information used to support geographical and income-group analysis.
+Contains additional country information used for geographical and income-group analysis.
 
-The dataset contains:
-- 265 records.
-- 5 columns.
-- Country codes, geographical regions, income groups, special notes, and country names.
+- Original dimensions: 265 records and 5 columns.
+- Includes country codes, geographical regions, income groups, special notes, and country names.
 
 ### 3.3 Data Preparation
 
-Data cleaning and preprocessing were conducted to address:
-- Missing population observations.
-- Missing country metadata.
-- Unmatched country records.
-- Aggregate records unsuitable for country-level analysis.
-- Consistency between population and metadata records.
+Data cleaning and preprocessing addressed missing population observations, incomplete country metadata, unmatched records, and aggregate records unsuitable for country-level analysis.
 
-The prepared dataset was used for subsequent exploratory and forecasting analyses.
+The prepared country-level population dataset contains 217 records, with population observations covering 1960–2020 and relevant country metadata.
 
 ## 4. Project Workflow
 
 ### 4.1 Data Cleaning and Preprocessing
 
-The initial stage involved examining and preparing the datasets for analysis.
-
 Activities included:
+
 - Inspecting dataset dimensions and structures.
 - Identifying missing population values.
 - Investigating incomplete country metadata.
@@ -78,9 +68,9 @@ Activities included:
 The exploratory analysis examined population patterns at global, country, regional, and income-group levels.
 
 Activities included:
+
 - Examining the overall world population trend.
-- Identifying countries with the highest absolute population growth.
-- Identifying countries with the highest percentage population growth.
+- Identifying countries with the highest absolute and percentage population growth.
 - Comparing population growth across geographical regions.
 - Investigating population growth across income groups.
 - Examining historical population trends in East Asia & Pacific.
@@ -88,12 +78,12 @@ Activities included:
 
 ### 4.3 Population Forecasting
 
-The forecasting stage focuses on estimating future population levels in the East Asia & Pacific region.
+The forecasting stage focuses on estimating future population levels in East Asia & Pacific and selected countries.
 
 The process includes:
+
 - Preparing annual regional population time-series data.
-- Examining historical population trends.
-- Calculating annual population growth rates.
+- Examining historical population trends and annual growth rates.
 - Examining statistical characteristics of the time series.
 - Testing stationarity using the Augmented Dickey-Fuller test.
 - Applying differencing where necessary.
@@ -117,37 +107,67 @@ The completed exploratory analysis identified several important population patte
 - All 37 countries and territories included in the East Asia & Pacific analysis experienced positive population growth between 1960 and 2020.
 - Japan and American Samoa were the only countries or territories in the region with negative population growth between 2010 and 2020.
 
-## 6. Technologies and Libraries
+## 6. East Asia & Pacific Forecasting Progress
 
-The project uses the following technologies and Python libraries:
+The East Asia & Pacific forecasting preparation has been completed, and the initial model development stage is underway.
+
+### 6.1 Time-Series Preparation and Stationarity
+
+- The regional time series contains 61 annual observations covering 1960–2020.
+- The original population series was found to be non-stationary using the Augmented Dickey-Fuller test (p-value: 0.230354).
+- First-order differencing did not achieve stationarity (p-value: 0.918850).
+- Second-order differencing achieved stationarity at the 5% significance level (p-value: 0.035267).
+- Second-order differencing is a potential transformation for model development, although the possibility of over-differencing must be considered.
+
+### 6.2 Training and Testing Data
+
+The time series was divided chronologically:
+
+| Dataset | Period | Observations |
+|---|---|---:|
+| Training | 1960–2010 | 51 |
+| Testing | 2011–2020 | 10 |
+| Total | 1960–2020 | 61 |
+
+The training observations will be used to develop forecasting models, while the testing observations will be used to evaluate their predictive performance.
+
+### 6.3 Current Forecasting Stage
+
+**Last completed subsection:** 6.3.2 — Visualizing the Training and Testing Datasets.
+
+The training and testing periods both show an increasing population trend. However, the annual percentage growth rate declined during the testing period, from approximately 0.675% in 2011 to 0.491% in 2020.
+
+**Next subsection:** 6.3.3 — Selecting Forecasting Models for Evaluation.
+
+Forecasting model development, evaluation, model selection, and future population projections have not yet been completed.
+
+## 7. Technologies and Libraries
 
 | Technology / Library | Purpose |
 |---|---|
 | Python | Programming language |
-| Jupyter Notebook | Interactive development and analysis |
+| Jupyter Notebook / Google Colab | Interactive development and analysis |
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical computations |
 | Matplotlib | Data visualization |
 | Seaborn | Statistical data visualization |
-| Statsmodels | Statistical analysis and time-series forecasting |
+| Statsmodels | Statistical analysis and time-series methods |
 | Scikit-learn | Model evaluation and machine learning utilities |
 
-## 7. Project Structure
-
-The repository is expected to contain the following files:
+## 8. Project Structure
 
 ```text
 World-Population-Analysis-and-Forecasting/
 │
 ├── README.md
-├── world_population_analysis.ipynb
+├── notebook.ipynb
 ├── world_pop_data.csv
 └── metadata_country.csv
 ```
 
 Additional files may be included as the project develops.
 
-## 8. Installation and Requirements
+## 9. Installation and Requirements
 
 To run this project locally, Python and Jupyter Notebook must be installed.
 
@@ -157,47 +177,43 @@ Install the required libraries using:
 pip install pandas numpy matplotlib seaborn statsmodels scikit-learn jupyter
 ```
 
-## 9. How to Run the Project
-
-Follow these steps to run the analysis:
+## 10. How to Run the Project
 
 1. Clone or download the project repository from GitHub.
-2. Ensure Python is installed on your computer.
+2. Ensure Python is installed.
 3. Install the required Python libraries.
-4. Place both CSV datasets in the appropriate project directory.
+4. Place both CSV datasets in the project directory.
 5. Open a terminal or command prompt in the project directory.
-6. Launch Jupyter Notebook using the command below:
-
-```bash
-jupyter notebook
-```
-
-7. Open the project notebook.
+6. Launch Jupyter Notebook using `jupyter notebook`.
+7. Open `notebook.ipynb`.
 8. Execute the notebook cells sequentially, starting from the beginning.
 
-Ensure that the CSV dataset filenames and notebook file paths match those used in the code.
+Ensure that the CSV filenames and file paths match those used in the notebook.
 
-## 10. Project Status
-
-The project is being developed in stages.
+## 11. Project Status
 
 **Completed:**
+
 - Data cleaning and preprocessing.
 - Exploratory data analysis.
 - Country-level population growth analysis.
 - Regional population growth analysis.
 - Income-group population growth analysis.
-- East Asia & Pacific population analysis.
-- Initial time-series preparation and stationarity testing.
+- East Asia & Pacific historical population analysis.
+- East Asia & Pacific time-series preparation.
+- Stationarity testing and differencing analysis.
+- Chronological training and testing split.
+- Visualization and inspection of the training and testing datasets.
 
 **In Progress:**
-- Forecasting model development.
-- Forecasting model evaluation.
-- Regional population projections.
+
+- Forecasting model selection and development.
+- Forecasting model evaluation and comparison.
+- East Asia & Pacific population projections.
 - Individual country population forecasts.
 - Final conclusions and recommendations.
 
-## 11. Expected Project Outcomes
+## 12. Expected Project Outcomes
 
 The completed project aims to provide:
 
@@ -208,7 +224,7 @@ The completed project aims to provide:
 - An assessment of forecasting model performance.
 - Evidence-based conclusions and recommendations.
 
-## 12. Author
+## 13. Author
 
 **Julian Wanjiru**
 
