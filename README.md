@@ -2,28 +2,30 @@
 
 ## 1. Project Overview
 
-This project explores historical world population data to identify population growth patterns across countries, geographical regions, and income groups.
+This project investigates historical population patterns across countries, geographical regions, and World Bank income groups using population data covering 1960–2020.
 
-The project also focuses on the East Asia & Pacific region, examining historical population trends and developing forecasts for future population levels.
+The analysis combines data cleaning, exploratory data analysis, statistical analysis, geographical visualization, and time-series forecasting to examine historical population changes and estimate future population levels.
 
-The analysis uses population data covering 1960–2020. Python-based data analysis, visualization, statistical techniques, and time-series forecasting methods are used to investigate population changes and identify meaningful patterns.
+The forecasting component focuses on East Asia & Pacific and selected countries with relatively low recent population growth.
 
 ## 2. Project Objectives
 
-The main objectives are:
+The main objectives are to:
 
-1. Identify countries with the highest population growth.
-2. Analyze population growth patterns across geographical regions.
-3. Examine how income groups relate to population growth.
-4. Investigate historical population trends in East Asia & Pacific.
-5. Develop population forecasts for East Asia & Pacific for 2025, 2030, and 2035.
-6. Identify five countries with the lowest recent population growth and investigate their individual population forecasts.
-7. Evaluate forecasting performance using appropriate evaluation metrics.
-8. Communicate findings and provide recommendations based on the analysis.
+1. Examine historical global population growth from 1960 to 2020.
+2. Identify countries with the highest absolute and percentage population growth.
+3. Compare population patterns across geographical regions.
+4. Investigate population distributions and growth across income groups.
+5. Visualize geographical population distribution and historical changes.
+6. Analyze historical population trends in East Asia & Pacific.
+7. Forecast East Asia & Pacific population levels for 2025, 2030, and 2035.
+8. Investigate individual population forecasts for five selected countries with the lowest recent population growth.
+9. Evaluate forecasting models using appropriate performance measures.
+10. Develop conclusions and recommendations based on the findings.
 
-## 3. Dataset Description
+## 3. Datasets
 
-This project uses two datasets:
+Two datasets from the World Bank are used.
 
 ### 3.1 World Population Dataset
 
@@ -32,96 +34,105 @@ This project uses two datasets:
 Contains country-level population observations from 1960 to 2020.
 
 - Original dimensions: 266 records and 64 columns.
-- Includes country identifiers and annual population observations.
+- Includes country codes, indicator information, and annual population observations.
 
 ### 3.2 Country Metadata Dataset
 
 **File:** `metadata_country.csv`
 
-Contains additional country information used for geographical and income-group analysis.
+Contains country information used to support geographical and income-group comparisons.
 
 - Original dimensions: 265 records and 5 columns.
 - Includes country codes, geographical regions, income groups, special notes, and country names.
 
 ### 3.3 Data Preparation
 
-Data cleaning and preprocessing addressed missing population observations, incomplete country metadata, unmatched records, and aggregate records unsuitable for country-level analysis.
+The preparation process involved:
 
-The prepared country-level population dataset contains 217 records, with population observations covering 1960–2020 and relevant country metadata.
+- Inspecting dataset structures and dimensions.
+- Identifying missing population observations and metadata.
+- Investigating unmatched country records.
+- Excluding the unmatched aggregate record `INX` from country-level analysis.
+- Handling incomplete records according to the requirements of each analysis.
+- Integrating population observations with geographical and income-group metadata.
+- Validating country identifiers and checking for duplicate records.
 
-## 4. Project Workflow
+The prepared country-level population dataset contains 217 records.
 
-### 4.1 Data Cleaning and Preprocessing
+Some analyses use smaller subsets where complete historical observations or relevant metadata are required. Consequently, the number of countries included can vary between analyses.
 
-Activities included:
+## 4. Exploratory Data Analysis
 
-- Inspecting dataset dimensions and structures.
-- Identifying missing population values.
-- Investigating incomplete country metadata.
-- Identifying unmatched country records.
-- Removing unsuitable aggregate records.
-- Combining population information with country metadata.
-- Verifying the prepared datasets.
+The exploratory analysis examines population patterns at global, country, regional, and income-group levels.
 
-### 4.2 Exploratory Data Analysis (EDA)
+### 4.1 Global and Country-Level Analysis
 
-The exploratory analysis examined population patterns at global, country, regional, and income-group levels.
+The analysis investigates:
 
-Activities included:
+- Historical global population changes.
+- Countries with the highest absolute population increases.
+- Countries with the highest percentage population increases.
+- Countries experiencing population decline.
+- Differences between absolute and percentage population growth.
 
-- Examining the overall world population trend.
-- Identifying countries with the highest absolute and percentage population growth.
-- Comparing population growth across geographical regions.
-- Investigating population growth across income groups.
-- Examining historical population trends in East Asia & Pacific.
-- Comparing long-term and recent population growth patterns.
+### 4.2 Geographical and Historical Analysis
 
-### 4.3 Population Forecasting
+Geographical and historical visualizations include:
 
-The forecasting stage focuses on estimating future population levels in East Asia & Pacific and selected countries.
+- Global population distribution in 2020.
+- Percentage population growth between 1960 and 2020.
+- Absolute population growth between 1960 and 2020.
+- World Bank geographical region distributions.
+- Interactive historical population changes from 1960 to 2020.
+- Historical population comparisons across geographical regions.
+- Historical population comparisons across income groups.
 
-The process includes:
+### 4.3 Income-Group Analysis
 
-- Preparing annual regional population time-series data.
-- Examining historical population trends and annual growth rates.
-- Examining statistical characteristics of the time series.
-- Testing stationarity using the Augmented Dickey-Fuller test.
-- Applying differencing where necessary.
-- Selecting suitable forecasting methods.
-- Training and evaluating forecasting models.
-- Generating forecasts for 2025, 2030, and 2035.
-- Investigating individual forecasts for selected countries.
+The income-group analysis compares:
 
-**Forecasting baseline:** The historical population dataset ends in 2020. Therefore, 2020 is used as the baseline year for future projections.
+- Country population distributions in 2020.
+- Population growth rates across income groups.
+- Absolute population growth across income groups.
+- Differences in population growth variability.
+- Countries with unusually large population increases.
+
+Current World Bank income classifications are used to group historical population observations. These classifications are not historical year-specific classifications, and this limitation is considered when interpreting the results.
 
 ## 5. Key Exploratory Findings
 
-The completed exploratory analysis identified several important population patterns:
+The completed analysis identified the following patterns:
 
 - The total population represented in the prepared dataset increased from approximately 3.02 billion in 1960 to 7.73 billion in 2020.
+- The absolute increase over the period was approximately 4.70 billion, representing growth of 155.70%.
 - India recorded the highest absolute population increase between 1960 and 2020.
 - The United Arab Emirates recorded the highest percentage population increase over the same period.
-- South Asia and East Asia & Pacific recorded the largest absolute regional population increases.
-- Sub-Saharan Africa recorded the highest percentage regional population increase.
-- The East Asia & Pacific regional population increased from approximately 1.03 billion in 1960 to 2.33 billion in 2020.
-- All 37 countries and territories included in the East Asia & Pacific analysis experienced positive population growth between 1960 and 2020.
-- Japan and American Samoa were the only countries or territories in the region with negative population growth between 2010 and 2020.
+- East Asia & Pacific recorded the largest absolute regional population increase, followed closely by South Asia.
+- Sub-Saharan Africa recorded the highest percentage regional population growth.
+- East Asia & Pacific increased from approximately 1.03 billion people in 1960 to 2.33 billion in 2020.
+- Population growth differed considerably across income groups, with substantial variation between individual countries.
 
-## 6. East Asia & Pacific Forecasting Progress
+## 6. East Asia & Pacific Population Forecasting
 
-The East Asia & Pacific forecasting preparation has been completed, and the initial model development stage is underway.
+The forecasting analysis uses historical regional population observations from 1960 to 2020.
 
 ### 6.1 Time-Series Preparation and Stationarity
 
-- The regional time series contains 61 annual observations covering 1960–2020.
-- The original population series was found to be non-stationary using the Augmented Dickey-Fuller test (p-value: 0.230354).
-- First-order differencing did not achieve stationarity (p-value: 0.918850).
-- Second-order differencing achieved stationarity at the 5% significance level (p-value: 0.035267).
-- Second-order differencing is a potential transformation for model development, although the possibility of over-differencing must be considered.
+The regional time series contains 61 annual observations.
+
+Stationarity testing using the Augmented Dickey-Fuller test produced the following results:
+
+| Series | ADF p-value | Interpretation |
+|---|---:|---|
+| Original series | 0.230354 | Non-stationary |
+| First-order differenced | 0.918850 | Non-stationary |
+| Second-order differenced | 0.035267 | Stationary at the 5% significance level |
+
+Second-order differencing was therefore considered during model development. The possibility of over-differencing was also considered when evaluating forecasting approaches.
 
 ### 6.2 Training and Testing Data
 
-The time series was divided chronologically:
+The time series was divided chronologically to preserve the temporal order of observations.
 
 | Dataset | Period | Observations |
 |---|---|---:|
@@ -129,102 +140,118 @@ The time series was divided chronologically:
 | Testing | 2011–2020 | 10 |
 | Total | 1960–2020 | 61 |
 
-The training observations will be used to develop forecasting models, while the testing observations will be used to evaluate their predictive performance.
+The training period was used for model development, while the testing period was reserved for evaluating predictive performance.
 
-### 6.3 Current Forecasting Stage
+### 6.3 Forecasting and Future Projections
 
-**Last completed subsection:** 6.3.2 — Visualizing the Training and Testing Datasets.
+The forecasting analysis included model development, evaluation, comparison, and selection.
 
-The training and testing periods both show an increasing population trend. However, the annual percentage growth rate declined during the testing period, from approximately 0.675% in 2011 to 0.491% in 2020.
+The selected East Asia & Pacific forecasting model was ARIMA(1,2,1).
 
-**Next subsection:** 6.3.3 — Selecting Forecasting Models for Evaluation.
+The resulting population projections were:
 
-Forecasting model development, evaluation, model selection, and future population projections have not yet been completed.
+| Forecast Year | Projected Population | Change from 2020 |
+|---|---:|---:|
+| 2020 (Baseline) | 2,328,453,894 | — |
+| 2025 | 2,385,909,864 | +2.47% |
+| 2030 | 2,443,525,918 | +4.94% |
+| 2035 | 2,501,148,817 | +7.42% |
+
+The projections indicate continued population growth in East Asia & Pacific over the forecast horizon.
+
+### 6.4 Individual Country Forecasting
+
+Five countries with the lowest recent population growth were selected for further investigation:
+
+- Nauru
+- Tuvalu
+- Palau
+- American Samoa
+- Tonga
+
+Individual historical population patterns and forecasting results were examined for the selected countries.
 
 ## 7. Technologies and Libraries
 
 | Technology / Library | Purpose |
 |---|---|
 | Python | Programming language |
-| Jupyter Notebook / Google Colab | Interactive development and analysis |
+| Google Colab / Jupyter Notebook | Interactive development and analysis |
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical computations |
 | Matplotlib | Data visualization |
-| Seaborn | Statistical data visualization |
-| Statsmodels | Statistical analysis and time-series methods |
-| Scikit-learn | Model evaluation and machine learning utilities |
+| Seaborn | Statistical visualization |
+| Plotly | Interactive charts and geographical maps |
+| Statsmodels | Statistical analysis and time-series forecasting |
+| Scikit-learn | Data analysis and model evaluation |
+| IPyWidgets | Interactive notebook controls |
 
 ## 8. Project Structure
 
-```text
-World-Population-Analysis-and-Forecasting/
-│
-├── README.md
-├── notebook.ipynb
-├── world_pop_data.csv
-└── metadata_country.csv
-```
-
-Additional files may be included as the project develops.
+    World-Population-Analysis-and-Forecasting/
+    |
+    |-- README.md
+    |-- notebook.ipynb
+    |-- world_pop_data.csv
+    |-- metadata_country.csv
 
 ## 9. Installation and Requirements
 
-To run this project locally, Python and Jupyter Notebook must be installed.
+Python and Jupyter Notebook are required to run the project locally.
 
-Install the required libraries using:
+Install the main dependencies using:
 
-```bash
-pip install pandas numpy matplotlib seaborn statsmodels scikit-learn jupyter
-```
+    pip install pandas numpy matplotlib seaborn plotly statsmodels scikit-learn ipywidgets jupyter
 
 ## 10. How to Run the Project
 
-1. Clone or download the project repository from GitHub.
-2. Ensure Python is installed.
-3. Install the required Python libraries.
-4. Place both CSV datasets in the project directory.
-5. Open a terminal or command prompt in the project directory.
-6. Launch Jupyter Notebook using `jupyter notebook`.
-7. Open `notebook.ipynb`.
-8. Execute the notebook cells sequentially, starting from the beginning.
+1. Clone or download the repository from GitHub.
+2. Install Python and the required libraries.
+3. Ensure both CSV datasets are available in the project directory.
+4. Open the project using Jupyter Notebook or Google Colab.
+5. Open `notebook.ipynb`.
+6. Update dataset paths if the files are stored in a different location.
+7. Execute the notebook cells sequentially, starting from the beginning.
 
-Ensure that the CSV filenames and file paths match those used in the notebook.
+Some interactive visualizations use notebook widgets and may require an environment that supports IPyWidgets.
 
 ## 11. Project Status
 
 **Completed:**
 
-- Data cleaning and preprocessing.
-- Exploratory data analysis.
-- Country-level population growth analysis.
-- Regional population growth analysis.
-- Income-group population growth analysis.
-- East Asia & Pacific historical population analysis.
+- Data inspection, cleaning, and preprocessing.
+- Global and country-level exploratory analysis.
+- Geographical and income-group population comparisons.
+- Historical population analysis from 1960 to 2020.
+- Interactive geographical and historical visualizations.
 - East Asia & Pacific time-series preparation.
 - Stationarity testing and differencing analysis.
-- Chronological training and testing split.
-- Visualization and inspection of the training and testing datasets.
+- Forecasting model development and evaluation.
+- East Asia & Pacific population projections for 2025, 2030, and 2035.
+- Individual forecasting analysis for five selected countries.
+- Final findings and recommendations.
 
-**In Progress:**
+## 12. Limitations
 
-- Forecasting model selection and development.
-- Forecasting model evaluation and comparison.
-- East Asia & Pacific population projections.
-- Individual country population forecasts.
-- Final conclusions and recommendations.
+The following limitations should be considered when interpreting the results:
 
-## 12. Expected Project Outcomes
+- Historical population observations end in 2020; projections beyond this year are model-based estimates rather than observed population values.
+- Some countries have incomplete historical population observations and are excluded from analyses requiring complete records.
+- The available World Bank income classifications are applied retrospectively and do not represent historical income-group membership for each year.
+- Forecasting models rely on historical patterns, which may change due to demographic, economic, political, environmental, or other external factors.
+- Forecast accuracy may vary across countries and forecast horizons.
 
-The completed project aims to provide:
+## 13. Conclusion
 
-- An understanding of historical global population growth patterns.
-- Comparisons of population growth across countries, regions, and income groups.
-- Insights into the population development of East Asia & Pacific.
-- Future population estimates for 2025, 2030, and 2035.
-- An assessment of forecasting model performance.
-- Evidence-based conclusions and recommendations.
+The project provides a broad examination of global population changes between 1960 and 2020, highlighting differences across countries, geographical regions, and income groups.
 
-## 13. Author
+The geographical and historical analysis demonstrates substantial population growth over the study period, although the magnitude and rate of growth vary considerably across locations.
+
+The East Asia & Pacific forecasting component extends the historical analysis by providing population projections through 2035. The individual country forecasting component provides additional insight into selected countries with relatively low recent population growth.
+
+Overall, the project demonstrates how data analysis, statistical techniques, geographical visualization, and time-series forecasting can be combined to investigate population trends and support evidence-based demographic planning.
+
+## 14. Author
 
 **Julian Wanjiru**
 
